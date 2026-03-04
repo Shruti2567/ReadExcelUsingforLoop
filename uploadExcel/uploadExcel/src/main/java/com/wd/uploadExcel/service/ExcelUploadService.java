@@ -168,5 +168,42 @@ public class ExcelUploadService {
 		}
     }
     
-    
+    public  void giveColorToExcelSheet() {
+    	XSSFWorkbook workbook = new XSSFWorkbook() ;
+    	
+    	XSSFSheet sheet = workbook.createSheet("Sheet1") ;
+    	
+    	XSSFRow row=sheet.createRow(1) ;
+    	//Appling setting backgroun color
+    	XSSFCellStyle cellStyle= workbook.createCellStyle() ;
+    	cellStyle.setFillBackgroundColor(IndexedColors.GREEN.getIndex());
+    	cellStyle.setFillPattern(FillPatternType.BIG_SPOTS);
+    	
+    	
+    	XSSFCell cell=row.createCell(1) ;
+    		
+    	cell.setCellValue("Welcome");
+    	cell.setCellStyle(cellStyle);
+    	
+    	//setting foreground color
+    	cellStyle= workbook.createCellStyle() ;
+    	cellStyle.setFillForegroundColor(IndexedColors.RED.getIndex());
+    	cellStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    	
+    	cell=row.createCell(2) ;
+    	cell.setCellValue("Geocoordiantes");
+    	cell.setCellStyle(cellStyle);
+    	
+    	try {
+			FileOutputStream fileOutputStream= new FileOutputStream("D:\\Project workspace\\demo.xlsx") ;
+			workbook.write(fileOutputStream);
+			workbook.close();
+			fileOutputStream.close();
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+    }
+
 }
