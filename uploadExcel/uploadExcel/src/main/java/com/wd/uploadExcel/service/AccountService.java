@@ -61,11 +61,40 @@ public class AccountService {
     
     
     
+    public static void validateExcelFile(MultipartFile file) {
+
+    if (file == null || file.isEmpty()) {
+        throw new IllegalArgumentException("File is empty. Please upload a valid Excel file.");
+    }
+
+    // 1. Validate File Extension
+    String fileName = file.getOriginalFilename();
+
+    if (fileName == null || !fileName.toLowerCase().endsWith(".xlsx")) {
+        throw new IllegalArgumentException("Invalid file type. Only .xlsx files are allowed.");
+    }
+
+    // 2. Validate File Name Length (Windows limit)
+    if (fileName.length() > 255) {
+        throw new IllegalArgumentException("File name exceeds Windows limit (255 characters).");
+    }
+
+    // 3. Validate File Size (0KB < size < 200KB)
+    long fileSize = file.getSize(); // bytes
+
+    if (fileSize <= 0) {
+        throw new IllegalArgumentException("File size must be greater than 0 KB.");
+    }
+
+    if (fileSize > 200 * 1024) {  // 200 KB
+        throw new IllegalArgumentException("File size must be less than 200 KB.");
+    }
+}
     
     
     
     
     
     
-    
+
 }
